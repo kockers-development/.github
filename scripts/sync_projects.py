@@ -282,7 +282,7 @@ def render_empty_block() -> str:
 def card_picture_html(repo: dict, wide: bool = False) -> str:
     name = repo["name"]
     suffix = "-wide" if wide else ""
-    img_w = "100%" if wide else "420"
+    img_w = "100%" if wide else "49%"
     alt = html.escape(f"{name} — {repo.get('description') or ''}".strip(" —"))
     dark_url = f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/projects/{name}{suffix}-dark.svg"
     light_url = f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/projects/{name}{suffix}-light.svg"
