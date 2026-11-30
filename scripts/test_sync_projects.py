@@ -3,6 +3,7 @@ from sync_projects import (
     make_monogram,
     render_card_svg,
     render_projects_block,
+    select_tags,
     wrap_text,
 )
 
@@ -10,6 +11,7 @@ from sync_projects import (
 def test_helpers() -> None:
     assert make_monogram("context-guard") == "CG"
     assert make_monogram("app") == "AP"
+    assert select_tags(["compact", "antigravity", "plugin", "hook"]) == ["plugin", "hook", "antigravity", "compact"]
 
     wrapped = wrap_text("One two three four five six seven eight nine ten", max_chars=15, max_lines=2)
     assert len(wrapped) == 2
@@ -22,13 +24,19 @@ def test_helpers() -> None:
         "stargazers_count": 3,
         "topics": ["cli", "automation"],
     }
-    svg = render_card_svg(repo, "dark", None)
-    ET.fromstring(svg)
-    assert "demo-tool" in svg
-    assert "&lt;desc&gt; &amp; test" in svg
+    svg_compact = render_card_svg(repo, "dark", None, wide=False)
+    svg_wide = render_card_svg(repo, "light", None, wide=True)
+    ET.fromstring(svg_compact)
+    ET.fromstring(svg_wide)
+    assert 'viewBox="0 0 422 178"' in svg_compact
+    assert 'viewBox="0 0 860 178"' in svg_wide
+    assert "&lt;desc&gt; &amp; test" in svg_compact
 
     empty_block = render_projects_block([])
     assert "projects-dark.svg" in empty_block
+
+    single_block = render_projects_block([repo])
+    assert "demo-tool-wide-dark.svg" in single_block
 
     grid_block = render_projects_block([repo, {**repo, "name": "second-tool"}])
     assert "demo-tool-dark.svg" in grid_block

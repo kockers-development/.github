@@ -17,6 +17,30 @@ README_PATH = ROOT / "profile" / "README.md"
 START_MARKER = "<!-- PROJECTS:START -->"
 END_MARKER = "<!-- PROJECTS:END -->"
 
+TYPE_ACCENTS = {
+    "plugin": ("#3d8bff", "#0062d6"),
+    "hook": ("#5fc98a", "#1e7a45"),
+    "cli": ("#ffa24c", "#b1550b"),
+    "bot": ("#a97bff", "#6d28d9"),
+    "web": ("#38bdf8", "#0284c7"),
+    "app": ("#f472b6", "#be185d"),
+    "lib": ("#34d399", "#059669"),
+    "rules": ("#fbbf24", "#b45309"),
+}
+
+ENV_TAGS = (
+    "antigravity",
+    "claude",
+    "ai",
+    "github",
+    "android",
+    "windows",
+    "macos",
+    "linux",
+    "cloudflare",
+    "mcp",
+)
+
 LANG_COLORS = {
     "JavaScript": "#f1e05a",
     "TypeScript": "#3178c6",
@@ -44,7 +68,6 @@ THEMES = {
         "muted": "#a8a8af",
         "accent": "#3d8bff",
         "green": "#5fc98a",
-        "amber": "#ffa24c",
     },
     "light": {
         "bg": "#ffffff",
@@ -52,9 +75,8 @@ THEMES = {
         "border": "#dedee2",
         "text": "#17171a",
         "muted": "#56565e",
-        "accent": "#2563eb",
-        "green": "#2ea043",
-        "amber": "#d97706",
+        "accent": "#0062d6",
+        "green": "#1e7a45",
     },
 }
 
@@ -122,7 +144,15 @@ def make_monogram(name: str) -> str:
     return (clean[:2] or "KD").upper()
 
 
-def wrap_text(text: str, max_chars: int = 48, max_lines: int = 2) -> list[str]:
+def select_tags(topics: list[str], limit: int = 4) -> list[str]:
+    clean = [t.strip().lower() for t in (topics or []) if t and t.strip()]
+    type_hits = [t for t in clean if t in TYPE_ACCENTS]
+    env_hits = [t for t in clean if t in ENV_TAGS and t not in type_hits]
+    rest = [t for t in clean if t not in type_hits and t not in env_hits]
+    return (type_hits + env_hits + rest)[:limit]
+
+
+def wrap_text(text: str, max_chars: int = 50, max_lines: int = 2) -> list[str]:
     words = (text or "Описание пока не добавлено").split()
     lines: list[str] = []
     current = ""
@@ -152,20 +182,23 @@ def wrap_text(text: str, max_chars: int = 48, max_lines: int = 2) -> list[str]:
     return lines[:max_lines]
 
 
-def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None) -> str:
+def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None, wide: bool = False) -> str:
     c = THEMES[theme_name]
+    width = 860 if wide else 422
+    height = 178
     name = repo["name"]
     desc = repo.get("description") or "Проект организации Kockers Development"
     lang = repo.get("language") or "Repository"
     lang_color = LANG_COLORS.get(lang, c["accent"])
     stars = int(repo.get("stargazers_count") or 0)
-    topics = [t for t in (repo.get("topics") or []) if t][:3]
-    lines = wrap_text(desc, max_chars=50, max_lines=2)
+    tags = select_tags(repo.get("topics") or [], limit=6 if wide else 4)
+    lines = wrap_text(desc, max_chars=104 if wide else 50, max_lines=2)
 
-    safe_name = html.escape(name if len(name) <= 24 else name[:23] + "…")
+    max_name_len = 48 if wide else 24
+    safe_name = html.escape(name if len(name) <= max_name_len else name[: max_name_len - 1] + "…")
     safe_lang = html.escape(lang)
     monogram = html.escape(make_monogram(name))
-    clip_id = f"icon-{re.sub(r'[^a-zA-Z0-9_-]', '-', name)}-{theme_name}"
+    clip_id = f"icon-{re.sub(r'[^a-zA-Z0-9_-]', '-', name)}-{'w-' if wide else ''}{theme_name}"
 
     if icon_uri:
         defs_svg = f'<defs><clipPath id="{clip_id}"><rect x="20" y="20" width="38" height="38" rx="10"/></clipPath></defs>\n'
@@ -182,31 +215,41 @@ def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None) -> str:
 
     desc_svg = ""
     for idx, line in enumerate(lines):
-        y = 84 + idx * 20
+        y = 82 + idx * 19
         desc_svg += f'<text x="20" y="{y}" font-family="{FONT_SANS}" font-size="13.5" fill="{c["muted"]}">{html.escape(line)}</text>'
 
-    topics_svg = ""
-    cursor_x = 402
-    for topic in reversed(topics):
-        label = topic if len(topic) <= 14 else topic[:13] + "…"
+    tags_svg = ""
+    cursor_x = 20
+    max_x = width - 20
+    for idx, tag in enumerate(tags):
+        label = tag if len(tag) <= 16 else tag[:15] + "…"
         pill_w = max(44, len(label) * 7 + 16)
-        if cursor_x - pill_w < 135:
+        if cursor_x + pill_w > max_x:
             break
-        cursor_x -= pill_w
-        topics_svg += (
-            f'<rect x="{cursor_x}" y="128" width="{pill_w}" height="22" rx="11" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1"/>'
-            f'<text x="{cursor_x + pill_w / 2:.1f}" y="143" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{c["muted"]}">{html.escape(label)}</text>'
+        if idx == 0:
+            pair = TYPE_ACCENTS.get(tag)
+            accent = (pair[0] if theme_name == "dark" else pair[1]) if pair else c["accent"]
+            fill = f"{accent}22" if theme_name == "dark" else f"{accent}18"
+            stroke = f"{accent}66"
+            fg = accent
+        else:
+            fill = c["surface"]
+            stroke = c["border"]
+            fg = c["muted"]
+        tags_svg += (
+            f'<rect x="{cursor_x}" y="114" width="{pill_w}" height="22" rx="11" fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
+            f'<text x="{cursor_x + pill_w / 2:.1f}" y="129" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{fg}">{html.escape(label)}</text>'
         )
-        cursor_x -= 6
+        cursor_x += pill_w + 6
 
     star_text = f"★ {stars}"
     star_w = max(46, len(star_text) * 8 + 16)
-    star_x = 402 - star_w
+    star_x = width - 20 - star_w
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 168">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">\n'
         f'  {defs_svg}'
-        f'  <rect x="0.5" y="0.5" width="421" height="167" rx="22" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1"/>\n'
+        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="22" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1"/>\n'
         f'  {badge}\n'
         f'  <text x="70" y="37" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" fill="{c["text"]}">{safe_name}</text>\n'
         f'  <circle cx="74" cy="51" r="3.5" fill="{c["green"]}"/>\n'
@@ -214,9 +257,9 @@ def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None) -> str:
         f'  <rect x="{star_x}" y="22" width="{star_w}" height="24" rx="12" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1"/>\n'
         f'  <text x="{star_x + star_w / 2:.1f}" y="38" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" fill="{c["text"]}">{star_text}</text>\n'
         f'  {desc_svg}\n'
-        f'  <circle cx="25" cy="139" r="4.5" fill="{lang_color}"/>\n'
-        f'  <text x="36" y="143" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c["text"]}">{safe_lang}</text>\n'
-        f'  {topics_svg}\n'
+        f'  {tags_svg}\n'
+        f'  <circle cx="25" cy="154" r="4.5" fill="{lang_color}"/>\n'
+        f'  <text x="36" y="158" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c["text"]}">{safe_lang}</text>\n'
         f'</svg>\n'
     )
 
@@ -231,6 +274,24 @@ def render_empty_block() -> str:
     )
 
 
+def card_picture_html(repo: dict, wide: bool = False) -> str:
+    name = repo["name"]
+    suffix = "-wide" if wide else ""
+    img_w = "100%" if wide else "420"
+    alt = html.escape(f"{name} — {repo.get('description') or ''}".strip(" —"))
+    dark_url = f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/projects/{name}{suffix}-dark.svg"
+    light_url = f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/projects/{name}{suffix}-light.svg"
+    return (
+        f'  <a href="https://github.com/{ORG}/{name}">\n'
+        '    <picture>\n'
+        f'      <source media="(prefers-color-scheme: dark)" srcset="{dark_url}" />\n'
+        f'      <source media="(prefers-color-scheme: light)" srcset="{light_url}" />\n'
+        f'      <img width="{img_w}" alt="{alt}" src="{dark_url}" />\n'
+        '    </picture>\n'
+        '  </a>'
+    )
+
+
 def render_projects_block(repos: list[dict]) -> str:
     if not repos:
         return render_empty_block()
@@ -238,22 +299,10 @@ def render_projects_block(repos: list[dict]) -> str:
     rows: list[str] = []
     for idx in range(0, len(repos), 2):
         pair = repos[idx : idx + 2]
-        cells: list[str] = []
-        for repo in pair:
-            name = repo["name"]
-            alt = html.escape(f"{name} — {repo.get('description') or ''}".strip(" —"))
-            dark_url = f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/projects/{name}-dark.svg"
-            light_url = f"https://raw.githubusercontent.com/{ORG}/.github/main/assets/projects/{name}-light.svg"
-            cells.append(
-                f'  <a href="https://github.com/{ORG}/{name}">\n'
-                '    <picture>\n'
-                f'      <source media="(prefers-color-scheme: dark)" srcset="{dark_url}" />\n'
-                f'      <source media="(prefers-color-scheme: light)" srcset="{light_url}" />\n'
-                f'      <img width="420" alt="{alt}" src="{dark_url}" />\n'
-                '    </picture>\n'
-                '  </a>'
-            )
-        rows.append("\n  &nbsp;\n".join(cells))
+        if len(pair) == 1:
+            rows.append(card_picture_html(pair[0], wide=True))
+        else:
+            rows.append("\n  &nbsp;\n".join(card_picture_html(r, wide=False) for r in pair))
     return "\n  <br /><br />\n".join(rows)
 
 
@@ -286,15 +335,17 @@ def main() -> None:
     repos = fetch_repos()
     expected_files: set[str] = set()
 
-    for repo in repos:
+    for idx, repo in enumerate(repos):
         name = repo["name"]
         branch = repo.get("default_branch") or "main"
         icon_uri = fetch_custom_icon_uri(name, branch)
+        is_wide = len(repos) % 2 == 1 and idx == len(repos) - 1
+        suffix = "-wide" if is_wide else ""
         for theme in ("dark", "light"):
-            filename = f"{name}-{theme}.svg"
+            filename = f"{name}{suffix}-{theme}.svg"
             expected_files.add(filename)
             target = PROJECTS_DIR / filename
-            svg = render_card_svg(repo, theme, icon_uri)
+            svg = render_card_svg(repo, theme, icon_uri, wide=is_wide)
             if not target.exists() or target.read_text(encoding="utf-8") != svg:
                 target.write_text(svg, encoding="utf-8")
                 print(f"Updated assets/projects/{filename}")
