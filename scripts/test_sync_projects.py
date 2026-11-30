@@ -28,8 +28,8 @@ def test_helpers() -> None:
     svg_wide = render_card_svg(repo, "light", None, wide=True)
     ET.fromstring(svg_compact)
     ET.fromstring(svg_wide)
-    assert 'viewBox="0 0 422 178"' in svg_compact
-    assert 'viewBox="0 0 860 178"' in svg_wide
+    assert 'viewBox="0 0 422 172"' in svg_compact
+    assert 'viewBox="0 0 860 172"' in svg_wide
     assert "&lt;desc&gt; &amp; test" in svg_compact
 
     empty_block = render_projects_block([])

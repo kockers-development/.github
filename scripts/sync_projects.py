@@ -185,7 +185,7 @@ def wrap_text(text: str, max_chars: int = 50, max_lines: int = 2) -> list[str]:
 def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None, wide: bool = False) -> str:
     c = THEMES[theme_name]
     width = 860 if wide else 422
-    height = 178
+    height = 172
     name = repo["name"]
     desc = repo.get("description") or "Проект организации Kockers Development"
     lang = repo.get("language") or "Repository"
@@ -194,7 +194,7 @@ def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None, wide: boo
     tags = select_tags(repo.get("topics") or [], limit=6 if wide else 4)
     lines = wrap_text(desc, max_chars=104 if wide else 50, max_lines=2)
 
-    max_name_len = 48 if wide else 24
+    max_name_len = 40 if wide else 20
     safe_name = html.escape(name if len(name) <= max_name_len else name[: max_name_len - 1] + "…")
     safe_lang = html.escape(lang)
     monogram = html.escape(make_monogram(name))
@@ -215,36 +215,40 @@ def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None, wide: boo
 
     desc_svg = ""
     for idx, line in enumerate(lines):
-        y = 82 + idx * 19
+        y = 84 + idx * 20
         desc_svg += f'<text x="20" y="{y}" font-family="{FONT_SANS}" font-size="13.5" fill="{c["muted"]}">{html.escape(line)}</text>'
-
-    tags_svg = ""
-    cursor_x = 20
-    max_x = width - 20
-    for idx, tag in enumerate(tags):
-        label = tag if len(tag) <= 16 else tag[:15] + "…"
-        pill_w = max(44, len(label) * 7 + 16)
-        if cursor_x + pill_w > max_x:
-            break
-        if idx == 0:
-            pair = TYPE_ACCENTS.get(tag)
-            accent = (pair[0] if theme_name == "dark" else pair[1]) if pair else c["accent"]
-            fill = f"{accent}22" if theme_name == "dark" else f"{accent}18"
-            stroke = f"{accent}66"
-            fg = accent
-        else:
-            fill = c["surface"]
-            stroke = c["border"]
-            fg = c["muted"]
-        tags_svg += (
-            f'<rect x="{cursor_x}" y="114" width="{pill_w}" height="22" rx="11" fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
-            f'<text x="{cursor_x + pill_w / 2:.1f}" y="129" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{fg}">{html.escape(label)}</text>'
-        )
-        cursor_x += pill_w + 6
 
     star_text = f"★ {stars}"
     star_w = max(46, len(star_text) * 8 + 16)
     star_x = width - 20 - star_w
+
+    head_tag_svg = ""
+    if tags:
+        t0 = tags[0]
+        label0 = t0 if len(t0) <= 14 else t0[:13] + "…"
+        p0_w = max(44, len(label0) * 7 + 16)
+        p0_x = star_x - 6 - p0_w
+        pair = TYPE_ACCENTS.get(t0)
+        accent = (pair[0] if theme_name == "dark" else pair[1]) if pair else c["accent"]
+        fill0 = f"{accent}22" if theme_name == "dark" else f"{accent}18"
+        head_tag_svg = (
+            f'<rect x="{p0_x}" y="22" width="{p0_w}" height="24" rx="12" fill="{fill0}" stroke="{accent}66" stroke-width="1"/>'
+            f'<text x="{p0_x + p0_w / 2:.1f}" y="38" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{accent}">{html.escape(label0)}</text>'
+        )
+
+    footer_tags_svg = ""
+    cursor_x = width - 20
+    for tag in reversed(tags[1:]):
+        label = tag if len(tag) <= 14 else tag[:13] + "…"
+        pill_w = max(44, len(label) * 7 + 16)
+        if cursor_x - pill_w < 135:
+            break
+        cursor_x -= pill_w
+        footer_tags_svg += (
+            f'<rect x="{cursor_x}" y="132" width="{pill_w}" height="22" rx="11" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1"/>'
+            f'<text x="{cursor_x + pill_w / 2:.1f}" y="147" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{c["muted"]}">{html.escape(label)}</text>'
+        )
+        cursor_x -= 6
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">\n'
@@ -254,12 +258,13 @@ def render_card_svg(repo: dict, theme_name: str, icon_uri: str | None, wide: boo
         f'  <text x="70" y="37" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" fill="{c["text"]}">{safe_name}</text>\n'
         f'  <circle cx="74" cy="51" r="3.5" fill="{c["green"]}"/>\n'
         f'  <text x="83" y="55" font-family="{FONT_SANS}" font-size="11.5" fill="{c["muted"]}">public</text>\n'
+        f'  {head_tag_svg}\n'
         f'  <rect x="{star_x}" y="22" width="{star_w}" height="24" rx="12" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1"/>\n'
         f'  <text x="{star_x + star_w / 2:.1f}" y="38" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" fill="{c["text"]}">{star_text}</text>\n'
         f'  {desc_svg}\n'
-        f'  {tags_svg}\n'
-        f'  <circle cx="25" cy="154" r="4.5" fill="{lang_color}"/>\n'
-        f'  <text x="36" y="158" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c["text"]}">{safe_lang}</text>\n'
+        f'  <circle cx="25" cy="143" r="4.5" fill="{lang_color}"/>\n'
+        f'  <text x="36" y="147" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c["text"]}">{safe_lang}</text>\n'
+        f'  {footer_tags_svg}\n'
         f'</svg>\n'
     )
 
