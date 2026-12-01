@@ -8,6 +8,22 @@
   <br /><br />
 
   <!-- PROJECTS:START -->
+  <a href="https://github.com/kockers-development/material-guard">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/material-guard-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/material-guard-light.svg" />
+      <img width="49%" alt="material-guard — Хук и скилл /material для Antigravity: проверяет отступы 4/8dp, скругления, зоны нажатия и выравнивание по Google Material Design 3" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/material-guard-dark.svg" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/kockers-development/session-map">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-light.svg" />
+      <img width="49%" alt="session-map — Плагин и MCP App для Antigravity: живая карта вызовов инструментов, 10 станций, импульсы и заполнение контекста" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-dark.svg" />
+    </picture>
+  </a>
+  <br /><br />
   <a href="https://github.com/kockers-development/ru-text-guard">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/ru-text-guard-dark.svg" />
