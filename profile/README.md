@@ -8,6 +8,22 @@
   <br /><br />
 
   <!-- PROJECTS:START -->
+  <a href="https://github.com/kockers-development/codebase-memory-guard">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/codebase-memory-guard-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/codebase-memory-guard-light.svg" />
+      <img width="49%" alt="codebase-memory-guard — Хук и скилл /codebase-memory для Antigravity: требует проиндексировать крупный проект в codebase-memory-mcp перед чтением и поиском кода" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/codebase-memory-guard-dark.svg" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/kockers-development/session-map">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-light.svg" />
+      <img width="49%" alt="session-map — Плагин и MCP App для Antigravity: живая карта вызовов инструментов, 10 станций, импульсы и заполнение контекста" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-dark.svg" />
+    </picture>
+  </a>
+  <br /><br />
   <a href="https://github.com/kockers-development/kockers-updater">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-updater-dark.svg" />
@@ -24,14 +40,6 @@
     </picture>
   </a>
   <br /><br />
-  <a href="https://github.com/kockers-development/session-map">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-light.svg" />
-      <img width="49%" alt="session-map — Плагин и MCP App для Antigravity: живая карта вызовов инструментов, 10 станций, импульсы и заполнение контекста" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/session-map-dark.svg" />
-    </picture>
-  </a>
-  &nbsp;
   <a href="https://github.com/kockers-development/ru-text-guard">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/ru-text-guard-dark.svg" />
@@ -39,12 +47,12 @@
       <img width="49%" alt="ru-text-guard — Хук, субагент и скиллы для проверки русских текстов интерфейса, ошибок, README и коммитов" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/ru-text-guard-dark.svg" />
     </picture>
   </a>
-  <br /><br />
+  &nbsp;
   <a href="https://github.com/kockers-development/context-guard">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/context-guard-wide-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/context-guard-wide-light.svg" />
-      <img width="100%" alt="context-guard — Хук-плагин для Antigravity: следит за заполнением контекста и напоминает сохранить состояние и выполнить /compact на 85% лимита" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/context-guard-wide-dark.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/context-guard-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/context-guard-light.svg" />
+      <img width="49%" alt="context-guard — Хук-плагин для Antigravity: следит за заполнением контекста и напоминает сохранить состояние и выполнить /compact на 85% лимита" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/context-guard-dark.svg" />
     </picture>
   </a>
   <!-- PROJECTS:END -->
