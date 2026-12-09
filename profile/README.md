@@ -8,19 +8,19 @@
   <br /><br />
 
   <!-- PROJECTS:START -->
-  <a href="https://github.com/kockers-development/kockers-craft">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-light.svg" />
-      <img width="49%" alt="kockers-craft — Единый справочник инженерных практик, принципов дизайна, подстилей, анти-паттернов и русских текстов для AI-агентов и людей — MCP, CLI, хуки и GUI-дашборд" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
-    </picture>
-  </a>
-  &nbsp;
   <a href="https://github.com/kockers-development/kockers-updater">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-updater-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-updater-light.svg" />
       <img width="49%" alt="kockers-updater — CLI-утилита автообновления всех плагинов, хуков и MCP App организации Kockers Development по релизам GitHub" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-updater-dark.svg" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/kockers-development/kockers-craft">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-light.svg" />
+      <img width="49%" alt="kockers-craft — Единый справочник инженерных практик, принципов дизайна, подстилей, анти-паттернов и русских текстов для AI-агентов и людей — MCP, CLI, хуки и GUI-дашборд" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
     </picture>
   </a>
   <br /><br />
