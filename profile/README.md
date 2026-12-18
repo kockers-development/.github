@@ -8,19 +8,19 @@
   <br /><br />
 
   <!-- PROJECTS:START -->
-  <a href="https://github.com/kockers-development/kockers-craft">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-light.svg" />
-      <img width="49%" alt="kockers-craft — Единый справочник инженерных практик, принципов дизайна, подстилей, анти-паттернов и русских текстов для AI-агентов и людей — MCP, CLI, хуки и GUI-дашборд" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
-    </picture>
-  </a>
-  &nbsp;
   <a href="https://github.com/kockers-development/kockers-ratings">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-ratings-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-ratings-light.svg" />
       <img width="49%" alt="kockers-ratings — Rate me." src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-ratings-dark.svg" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/kockers-development/kockers-craft">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-light.svg" />
+      <img width="49%" alt="kockers-craft — Единый справочник инженерных практик, принципов дизайна, подстилей, анти-паттернов и русских текстов для AI-агентов и людей — MCP, CLI, хуки и GUI-дашборд" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
     </picture>
   </a>
   <br /><br />
