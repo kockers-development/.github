@@ -16,6 +16,14 @@
     </picture>
   </a>
   &nbsp;
+  <a href="https://github.com/kockers-development/echo-memory">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/echo-memory-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/echo-memory-light.svg" />
+      <img width="49%" alt="echo-memory — Общая память проектов для Claude Code, Antigravity, OpenCode и Codex" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/echo-memory-dark.svg" />
+    </picture>
+  </a>
+  <br /><br />
   <a href="https://github.com/kockers-development/kockers-craft">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
@@ -23,7 +31,7 @@
       <img width="49%" alt="kockers-craft — Единый справочник инженерных практик, принципов дизайна, подстилей, анти-паттернов и русских текстов для AI-агентов и людей — MCP, CLI, хуки и GUI-дашборд" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-craft-dark.svg" />
     </picture>
   </a>
-  <br /><br />
+  &nbsp;
   <a href="https://github.com/kockers-development/kockers-updater">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-updater-dark.svg" />
@@ -31,7 +39,7 @@
       <img width="49%" alt="kockers-updater — CLI-утилита автообновления всех плагинов, хуков и MCP App организации Kockers Development по релизам GitHub" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/kockers-updater-dark.svg" />
     </picture>
   </a>
-  &nbsp;
+  <br /><br />
   <a href="https://github.com/kockers-development/codebase-memory-guard">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/codebase-memory-guard-dark.svg" />
@@ -39,20 +47,12 @@
       <img width="49%" alt="codebase-memory-guard — Хук и скилл /codebase-memory для Antigravity: требует проиндексировать крупный проект в codebase-memory-mcp перед чтением и поиском кода" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/codebase-memory-guard-dark.svg" />
     </picture>
   </a>
-  <br /><br />
+  &nbsp;
   <a href="https://github.com/kockers-development/material-guard">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/material-guard-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/material-guard-light.svg" />
       <img width="49%" alt="material-guard — Хук и скилл /material для Antigravity: проверяет отступы 4/8dp, скругления, зоны нажатия и выравнивание по Google Material Design 3" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/material-guard-dark.svg" />
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://github.com/kockers-development/ru-text-guard">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/ru-text-guard-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/ru-text-guard-light.svg" />
-      <img width="49%" alt="ru-text-guard — Хук, субагент и скиллы для проверки русских текстов интерфейса, ошибок, README и коммитов" src="https://raw.githubusercontent.com/kockers-development/.github/main/assets/projects/ru-text-guard-dark.svg" />
     </picture>
   </a>
   <!-- PROJECTS:END -->

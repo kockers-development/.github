@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 172">
+  <defs><clipPath id="icon-echo-memory-light"><rect x="20" y="20" width="38" height="38" rx="10"/></clipPath></defs>
+  <rect x="0.5" y="0.5" width="421" height="171" rx="22" fill="#ffffff" stroke="#dedee2" stroke-width="1"/>
+  <rect x="20" y="20" width="38" height="38" rx="10" fill="#ebebee" stroke="#dedee2" stroke-width="1"/><image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSIjMjYyZDM2Ii8+PGcgZmlsbD0iI2M0YTFmZiIgc3Ryb2tlPSIjYzRhMWZmIiBzdHJva2Utd2lkdGg9IjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyOCAxMjgpIHNjYWxlKDAuNzYpIHRyYW5zbGF0ZSgtMTMwIC0xMjgpIj48cGF0aCBkPSJNNTIsNjAgSDEwMCBBMTQsMTQgMCAwIDEgMTE0LDc0IFYxOTIgTDc2LDE2NCBMMzgsMTkyIFY3NCBBMTQsMTQgMCAwIDEgNTIsNjAgWiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE0NCw4NCBBNTYsNTYgMCAwIDEgMTQ0LDE3MiBNMTgwLDU2IEE5Niw5NiAwIDAgMSAxODAsMjAwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PC9zdmc+" x="24" y="24" width="30" height="30" clip-path="url(#icon-echo-memory-light)" preserveAspectRatio="xMidYMid meet"/>
+  <text x="70" y="37" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15.5" font-weight="700" fill="#17171a">echo-memory</text>
+  <circle cx="74" cy="51" r="3.5" fill="#1e7a45"/>
+  <text x="83" y="55" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#56565e">public</text>
+  
+  <rect x="356" y="22" width="46" height="24" rx="12" fill="#ebebee" stroke="#dedee2" stroke-width="1"/>
+  <text x="379.0" y="38" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#17171a">★ 0</text>
+  <text x="20" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#56565e">Общая память проектов для Claude Code,</text><text x="20" y="104" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#56565e">Antigravity, OpenCode и Codex</text>
+  <circle cx="25" cy="143" r="4.5" fill="#3178c6"/>
+  <text x="36" y="147" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#17171a">TypeScript</text>
+  
+</svg>
