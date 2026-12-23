@@ -22,12 +22,11 @@ START_MARKER = "<!-- PROJECTS:START -->"
 END_MARKER = "<!-- PROJECTS:END -->"
 
 PROJECTS = [
-    ("kockers-ratings", "Kockers Ratings", "#ff4d8d", "Сайт, где оценивают что угодно: семь критериев и шесть рангов, от dirt до diamond"),
+    ("kockers-ratings-showcase", "Kockers Ratings", "#ff4d8d", "Сайт, где оценивают что угодно: семь критериев и шесть рангов, от dirt до diamond"),
     ("echo-memory", "Echo Memory", "#c4a1ff", "Общая память проектов для Claude Code, Antigravity, OpenCode и Codex"),
     ("kockers-craft", "Kockers Craft", "#ff5e6c", "Справочник приёмов и стилей для агентов и людей"),
     ("kockers-updater", "Kockers Updater", "#5fc98a", "Обновляет плагины и хуки Kockers по релизам GitHub"),
     ("codebase-memory-guard", "Codebase Memory Guard", "#a5a0ff", "Просит проиндексировать крупный проект, прежде чем читать код"),
-    ("material-guard", "Material Guard", "#4f94ff", "Сверяет отступы, скругления и зоны нажатия с Material Design 3"),
     ("ru-text-guard", "Ru Text Guard", "#6fd3e8", "Проверяет русские тексты интерфейса, README и коммитов"),
     ("context-guard", "Context Guard", "#ffb13d", "Следит, сколько контекста занято, и вовремя просит сжать"),
 ]
@@ -49,7 +48,6 @@ CSS = {
     "twinkle": "@keyframes twinkle{0%,60%,to{transform:none}75%{transform:scale(.62) rotate(45deg)}}.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 4.5s ease-in-out infinite}",
     "turn": "@keyframes turn{0%,35%{transform:none}65%,to{transform:rotate(180deg)}}.turn{transform-origin:64px 64px;animation:turn 4s cubic-bezier(.3,0,.1,1) infinite}",
     "node": "@keyframes node{0%,60%,to{transform:none}25%{transform:scale(1.45)}}.node{transform-box:fill-box;transform-origin:center;animation:node 2.4s ease-in-out infinite}",
-    "hop": "@keyframes hop{0%,55%,to{transform:none}75%{transform:translateY(-9px)}}.hop{animation:hop 3.2s cubic-bezier(.3,0,.2,1) infinite}",
     "tick": "@keyframes tick{0%,12%,to{stroke-dashoffset:26}35%,92%{stroke-dashoffset:0}}.tick{stroke-dasharray:26;animation:tick 5s ease-out infinite}",
     "fill": "@keyframes fill{0%,8%,to{stroke-dashoffset:78}70%,88%{stroke-dashoffset:18}}.fill{stroke-dasharray:100;stroke-dashoffset:40;animation:fill 6s cubic-bezier(.3,0,.2,1) infinite}",
     "needle": "@keyframes needle{0%,8%,to{transform:rotate(-68deg)}70%,88%{transform:rotate(74deg)}}.needle{transform-origin:64px 70px;transform:rotate(25deg);animation:needle 6s cubic-bezier(.3,0,.2,1) infinite}",
@@ -187,14 +185,6 @@ def sign_graph() -> str:
     )
 
 
-def sign_material() -> str:
-    return (
-        '<g transform="translate(50 50) scale(1.6) translate(-64 -62)">'
-        f'<path d="M42 84V46L64 68L86 46V84" fill="none" stroke="{INK}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>'
-        f'<circle class="hop" cx="64" cy="43" r="6.5" fill="{INK}"/></g>'
-    )
-
-
 def sign_text() -> str:
     return (
         f'<g transform="translate(50 50) scale(1.34) translate(-68 -69)" fill="none" stroke="{INK}" stroke-linecap="round" stroke-linejoin="round">'
@@ -212,12 +202,11 @@ def sign_context() -> str:
 
 
 SIGNS = {
-    "kockers-ratings": sign_ratings,
+    "kockers-ratings-showcase": sign_ratings,
     "echo-memory": sign_echo,
     "kockers-craft": sign_craft,
     "kockers-updater": sign_updater,
     "codebase-memory-guard": sign_graph,
-    "material-guard": sign_material,
     "ru-text-guard": sign_text,
     "context-guard": sign_context,
 }
@@ -303,7 +292,7 @@ def scene_craft(w: float, h: float) -> str:
     return f'<path d="{grid}" stroke="{LINE}" stroke-opacity=".5" fill="none"/>{blocks}'
 
 
-SCENES = {"kockers-ratings": scene_ratings, "echo-memory": scene_echo, "kockers-craft": scene_craft}
+SCENES = {"kockers-ratings-showcase": scene_ratings, "echo-memory": scene_echo, "kockers-craft": scene_craft}
 
 
 def card(project: dict, width: float, height: float, draw) -> str:
