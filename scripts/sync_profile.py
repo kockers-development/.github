@@ -446,15 +446,16 @@ def load_projects() -> list[dict]:
     return projects
 
 
-def picture(project: dict, width: str, phone: bool) -> str:
+def picture(project: dict, width: str, narrow: list[tuple[int, str, str]]) -> str:
     base = f"{RAW}/.github/main/assets/projects"
     file = f"{project['repo']}.svg"
-    small = f"{base}/phone/{file}" if phone else f"{base}/{file}"
+    sources = "".join(
+        f'<source media="(max-width: {screen}px)" srcset="{base}/{folder}{file}" width="{share}" />' for screen, folder, share in narrow
+    )
     alt = escape(f"{project['name']}: {project['text']}".rstrip(": "))
     return (
         f'<a href="https://github.com/{ORG}/{project["repo"]}"><picture>'
-        f'<source media="(max-width: 1150px)" srcset="{small}" width="276" />'
-        f'<img align="top" width="{width}" alt="{alt}" src="{base}/{file}" /></picture></a>'
+        f'{sources}<img align="top" width="{width}" alt="{alt}" src="{base}/{file}" /></picture></a>'
     )
 
 
@@ -462,8 +463,9 @@ def render_block(projects: list[dict]) -> str:
     featured = [p for p in projects if p["repo"] in SCENES]
     tiles = [p for p in projects if p["repo"] not in SCENES]
     groups = [
-        [picture(p, "50%" if i else "100%", True) for i, p in enumerate(featured)],
-        [picture(p, "33.33%", False) for p in tiles],
+        [picture(p, "100%", [(600, "phone/", "100%"), (1150, "tablet/", "100%")]) for p in featured[:1]]
+        + [picture(p, "50%", [(600, "phone/", "100%"), (1150, "phone/", "50%")]) for p in featured[1:]],
+        [picture(p, "33.33%", [(600, "", "100%"), (1150, "", "50%")]) for p in tiles],
     ]
     return "\n\n".join('<p align="center"><!--\n  -->' + "<!--\n  -->".join(group) + "<!--\n--></p>" for group in groups if group)
 
@@ -474,10 +476,14 @@ def render_files(projects: list[dict], avatars: dict[str, bytes]) -> dict[str, s
     for project in projects:
         file = f"{project['repo']}.svg"
         if project in featured:
-            files[f"projects/{file}"] = card_half(project) if project is not featured[0] else card_wide(project)
+            files[f"projects/{file}"] = card_half(project)
             files[f"projects/phone/{file}"] = card_phone(project)
         else:
             files[f"projects/{file}"] = card_tile(project)
+    for project in featured[:1]:
+        file = f"{project['repo']}.svg"
+        files[f"projects/tablet/{file}"] = files[f"projects/{file}"]
+        files[f"projects/{file}"] = card_wide(project)
     for login, avatar in avatars.items():
         files[f"founders/{login}-dark.svg"] = founder(login, avatar, True)
         files[f"founders/{login}-light.svg"] = founder(login, avatar, False)
